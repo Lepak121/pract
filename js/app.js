@@ -178,39 +178,6 @@ class TechServiceApp {
       link.addEventListener('click', () => toggleDrawer(false));
     });
 
-    // File Upload Handler (Client Form)
-    const dropzone = document.getElementById('client-dropzone');
-    const fileInput = document.getElementById('client-file-input');
-    const previewContainer = document.getElementById('client-photo-previews');
-
-    if (dropzone && fileInput) {
-      dropzone.addEventListener('click', () => fileInput.click());
-      
-      ['dragenter', 'dragover'].forEach(eventName => {
-        dropzone.addEventListener(eventName, (e) => {
-          e.preventDefault();
-          dropzone.classList.add('dragover');
-        });
-      });
-
-      ['dragleave', 'drop'].forEach(eventName => {
-        dropzone.addEventListener(eventName, (e) => {
-          e.preventDefault();
-          dropzone.classList.remove('dragover');
-        });
-      });
-
-      dropzone.addEventListener('drop', (e) => {
-        const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
-        this.handleClientFiles(files, previewContainer);
-      });
-
-      fileInput.addEventListener('change', (e) => {
-        const files = Array.from(e.target.files);
-        this.handleClientFiles(files, previewContainer);
-      });
-    }
-
     // Repair Request Form Submit
     const requestForm = document.getElementById('repair-request-form');
     if (requestForm) {
@@ -412,7 +379,7 @@ class TechServiceApp {
       deviceType: deviceType,
       deviceModel: deviceModel,
       problem: problem,
-      clientPhotos: [...this.selectedFiles]
+      clientPhotos: []
     };
 
     // If client is not signed in, require registration or login
@@ -481,8 +448,6 @@ class TechServiceApp {
       form.device_problem.value = '';
     }
     this.selectedFiles = [];
-    const previewContainer = document.getElementById('client-photo-previews');
-    if (previewContainer) previewContainer.innerHTML = '';
 
     this.showTicketSuccessModal(createdTicket);
     this.renderStats();
@@ -518,7 +483,7 @@ class TechServiceApp {
     document.getElementById('track-client-name').textContent = ticket.clientName;
     document.getElementById('track-device-title').textContent = `${ticket.deviceType} • ${ticket.deviceModel}`;
     document.getElementById('track-price').textContent = ticket.estimatedCost;
-    document.getElementById('track-problem').textContent = ticket.problem;
+    document.getElementById('track-problem').textContent = ticket.problem || 'Не вказано';
     document.getElementById('track-tech-note').textContent = ticket.technicianNote || 'Діагностика триває';
 
     const steps = [
@@ -554,40 +519,6 @@ class TechServiceApp {
           </div>
         `;
       }).join('');
-    }
-
-    const resolvePhotoUrl = (url) => (url && url.startsWith('/uploads/')) ? API_BASE + url : url;
-
-    const clientPhotosContainer = document.getElementById('track-client-photos');
-    if (clientPhotosContainer) {
-      if (ticket.clientPhotos && ticket.clientPhotos.length > 0) {
-        clientPhotosContainer.innerHTML = ticket.clientPhotos.map(url => {
-          const fullUrl = resolvePhotoUrl(url);
-          return `
-            <a href="${fullUrl}" target="_blank" class="block w-16 h-16 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:scale-105 transition">
-              <img src="${fullUrl}" alt="Фото несправності" class="w-full h-full object-cover">
-            </a>
-          `;
-        }).join('');
-      } else {
-        clientPhotosContainer.innerHTML = '<span class="text-[11px] text-slate-400 italic">Немає фото від клієнта</span>';
-      }
-    }
-
-    const techPhotosContainer = document.getElementById('track-tech-photos');
-    if (techPhotosContainer) {
-      if (ticket.adminPhotos && ticket.adminPhotos.length > 0) {
-        techPhotosContainer.innerHTML = ticket.adminPhotos.map(url => {
-          const fullUrl = resolvePhotoUrl(url);
-          return `
-            <a href="${fullUrl}" target="_blank" class="block w-16 h-16 rounded-2xl overflow-hidden border border-emerald-300 shadow-sm hover:scale-105 transition">
-              <img src="${fullUrl}" alt="Фото ремонту" class="w-full h-full object-cover">
-            </a>
-          `;
-        }).join('');
-      } else {
-        techPhotosContainer.innerHTML = '<span class="text-[11px] text-slate-400 italic">Фото інженера ще не додано</span>';
-      }
     }
 
     this.openModal(modal);
@@ -845,9 +776,11 @@ class TechServiceApp {
     }
   }
 
-  openPortalView() {
+  async openPortalView() {
     const portalModal = document.getElementById('portal-modal');
-    if (!portalModal) return;
+    if (!portalModal || !this.currentUser) return;
+
+    await this.fetchTicketsFromServer();
 
     const adminView = document.getElementById('portal-admin-view');
     const clientView = document.getElementById('portal-client-view');
@@ -878,11 +811,12 @@ class TechServiceApp {
     if (!tbody) return;
 
     if (this.tickets.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400 text-xs">Немає зареєстрованих квитанцій</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-400 text-xs">Немає зареєстрованих квитанцій</td></tr>';
       return;
     }
 
     tbody.innerHTML = this.tickets.map(t => {
+      const problemText = (t.problem && t.problem.trim()) ? t.problem.trim() : 'Не вказано';
       return `
         <tr class="border-b border-slate-100 hover:bg-slate-50 transition text-xs">
           <td class="p-2.5 font-mono font-bold text-[#ff6036]">${t.id}</td>
@@ -894,6 +828,9 @@ class TechServiceApp {
             <div class="font-medium text-slate-800">${t.deviceType}</div>
             <div class="text-[10px] text-slate-400 truncate max-w-[140px]">${t.deviceModel}</div>
           </td>
+          <td class="p-2.5 max-w-[200px]">
+            <div class="text-[11px] text-slate-700 font-medium line-clamp-2" title="${problemText.replace(/"/g, '&quot;')}">${problemText}</div>
+          </td>
           <td class="p-2.5">
             <select class="admin-status-changer text-[11px] rounded-lg bg-white border border-slate-200 px-2 py-1 text-slate-800 font-medium" data-ticket-id="${t.id}">
               <option value="diagnostic" ${t.status === 'diagnostic' ? 'selected' : ''}>Діагностика</option>
@@ -904,9 +841,9 @@ class TechServiceApp {
             </select>
           </td>
           <td class="p-2.5 font-mono font-bold text-emerald-600">${t.estimatedCost}</td>
-          <td class="p-2.5 text-right">
+          <td class="p-2.5 text-right whitespace-nowrap">
             <button class="edit-ticket-btn px-2.5 py-1 text-[11px] rounded-lg bg-orange-50 hover:bg-orange-100 text-[#ff6036] font-bold border border-orange-200 mr-1 shadow-sm transition" data-id="${t.id}">
-              Фото/Ціна
+              Деталі / Ціна
             </button>
             <button class="delete-ticket-btn px-2 py-1 text-[11px] rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold border border-red-200" data-id="${t.id}" title="Видалити">
               ✕
@@ -977,37 +914,13 @@ class TechServiceApp {
     if (!modal) return;
 
     document.getElementById('edit-ticket-id').textContent = ticket.id;
+    const deviceEl = document.getElementById('edit-ticket-device');
+    const problemEl = document.getElementById('edit-ticket-problem');
+    if (deviceEl) deviceEl.textContent = `${ticket.deviceType} • ${ticket.deviceModel}`;
+    if (problemEl) problemEl.textContent = (ticket.problem && ticket.problem.trim()) ? ticket.problem.trim() : 'Не вказано';
+
     document.getElementById('edit-cost-input').value = ticket.estimatedCost;
     document.getElementById('edit-note-input').value = ticket.technicianNote || '';
-
-    const adminPreviewContainer = document.getElementById('admin-photo-previews');
-    adminPreviewContainer.innerHTML = '';
-    this.adminUploadedFiles = [...(ticket.adminPhotos || [])];
-
-    this.adminUploadedFiles.forEach(url => {
-      const displayUrl = url.startsWith('/uploads/') ? API_BASE + url : url;
-      this.renderThumbnail(displayUrl, adminPreviewContainer, () => {
-        const idx = this.adminUploadedFiles.indexOf(url);
-        if (idx > -1) this.adminUploadedFiles.splice(idx, 1);
-      });
-    });
-
-    const adminFileInput = document.getElementById('admin-file-input');
-    adminFileInput.onchange = (e) => {
-      const files = Array.from(e.target.files);
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          const base64 = event.target.result;
-          this.adminUploadedFiles.push(base64);
-          this.renderThumbnail(base64, adminPreviewContainer, () => {
-            const idx = this.adminUploadedFiles.indexOf(base64);
-            if (idx > -1) this.adminUploadedFiles.splice(idx, 1);
-          });
-        };
-        reader.readAsDataURL(file);
-      });
-    };
 
     const saveBtn = document.getElementById('save-admin-edit-btn');
     saveBtn.onclick = async () => {
@@ -1016,22 +929,16 @@ class TechServiceApp {
 
       ticket.estimatedCost = newCost;
       ticket.technicianNote = newNote;
-      ticket.adminPhotos = [...this.adminUploadedFiles];
 
       try {
-        const res = await fetch(`${API_BASE}/api/tickets/${ticket.id}`, {
+        await fetch(`${API_BASE}/api/tickets/${ticket.id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             estimatedCost: newCost,
-            technicianNote: newNote,
-            adminPhotos: ticket.adminPhotos
+            technicianNote: newNote
           })
         });
-        if (res.ok) {
-          const json = await res.json();
-          ticket.adminPhotos = json.ticket.adminPhotos;
-        }
       } catch (e) {}
 
       this.saveToLocalCache([...this.tickets]);
@@ -1079,7 +986,7 @@ class TechServiceApp {
           <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between">
             <div class="text-slate-500">Вартість: <span class="font-black text-emerald-600">${t.estimatedCost}</span></div>
             <button onclick="techApp.renderTicketDetailsModal(techApp.tickets.find(item => item.id === '${t.id}'))" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold rounded-lg border border-slate-200 transition">
-              Фото & Деталі
+              Деталі
             </button>
           </div>
         </div>
