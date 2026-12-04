@@ -1,0 +1,29 @@
+[
+  {
+    "id": "USR-1001",
+    "name": "Олександр Михайлович",
+    "phone": "+380503707095",
+    "email": "bodik.b@gmail.com",
+    "password": "user123",
+    "role": "client",
+    "createdAt": "24.11.2024"
+  },
+  {
+    "id": "USR-1643",
+    "name": "Тарас Шевченко",
+    "phone": "+380679998877",
+    "email": "",
+    "password": "mySecurePass123",
+    "role": "client",
+    "createdAt": "24.11.2026"
+  },
+  {
+    "id": "USR-1128",
+    "name": "LEPAK",
+    "phone": "+48795200000",
+    "email": "yu.lepak2006@gmail.com",
+    "password": "56566567",
+    "role": "client",
+    "createdAt": "24.11.2026"
+  }
+]

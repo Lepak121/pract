@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --primary-coral: #ff6536;
+  --primary-coral-hover: #ff7e54;
+  --primary-gradient: linear-gradient(135deg, #ff6036 0%, #ff8c42 100%);
+  --pastel-pink: #fbcfe8;
+  --pastel-purple: #e9d5ff;
+  --pastel-blue: #bae6fd;
+  --pastel-cyan: #67e8f9;
+  --text-dark: #1e2029;
+  --text-muted: #64748b;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 30px 60px -15px rgba(120, 60, 160, 0.12), 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  font-family: var(--font-main);
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #f7f6fc;
+  color: var(--text-dark);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .brand-font {
+  font-family: var(--font-heading);
+}
+
+/* Vibrant Soft Pastel Mesh Canvas */
+.mesh-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #f8f6fc;
+}
+
+.mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.75;
+  mix-blend-mode: multiply;
+  animation: floatMesh 20s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  top: -100px;
+  left: -80px;
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, #ff9bb7 0%, #ff7b9f 60%, transparent 80%);
+  animation-duration: 18s;
+}
+
+.blob-2 {
+  top: 10%;
+  right: -100px;
+  width: 750px;
+  height: 750px;
+  background: radial-gradient(circle, #d0bdf4 0%, #f6a6ec 60%, transparent 80%);
+  animation-duration: 24s;
+  animation-delay: -5s;
+}
+
+.blob-3 {
+  bottom: 5%;
+  left: 15%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, #a0e7e5 0%, #b4f8c8 55%, transparent 80%);
+  animation-duration: 22s;
+  animation-delay: -8s;
+}
+
+.blob-4 {
+  top: 45%;
+  right: 25%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #ffa8a8 0%, #ffcbf2 60%, transparent 80%);
+  animation-duration: 26s;
+  animation-delay: -12s;
+}
+
+@keyframes floatMesh {
+  0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+  50% { transform: translate(40px, 35px) scale(1.08) rotate(4deg); }
+  100% { transform: translate(-30px, -20px) scale(0.94) rotate(-3deg); }
+}
+
+/* Premium Frosted Glass Card */
+.glass-window {
+  background: var(--glass-bg);
+  backdrop-filter: blur(36px);
+  -webkit-backdrop-filter: blur(36px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 36px;
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 9999px;
+  box-shadow: 0 4px 15px -2px rgba(100, 60, 150, 0.06);
+}
+
+.clay-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  box-shadow: 0 18px 35px -10px rgba(120, 80, 160, 0.08), 0 4px 10px rgba(0, 0, 0, 0.03);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 45px -12px rgba(140, 70, 180, 0.15), 0 8px 16px rgba(0, 0, 0, 0.04);
+  border-color: #ffffff;
+}
+
+/* Warm Coral Gradient Button matching screenshot */
+.coral-btn {
+  background: var(--primary-gradient);
+  color: #ffffff;
+  border-radius: 9999px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px -5px rgba(255, 96, 54, 0.42);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+}
+
+.coral-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -4px rgba(255, 96, 54, 0.55);
+  background: linear-gradient(135deg, #ff7147 0%, #ff9854 100%);
+}
+
+.coral-btn:active {
+  transform: scale(0.97);
+}
+
+/* White Glass Pill Button */
+.secondary-pill-btn {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 9999px;
+  color: #1e293b;
+  font-weight: 600;
+  box-shadow: 0 6px 18px -3px rgba(100, 60, 150, 0.08);
+  transition: all 0.25s ease;
+}
+
+.secondary-pill-btn:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -3px rgba(100, 60, 150, 0.12);
+  color: var(--primary-coral);
+}
+
+/* 3D Computer & Clay Scene Styles */
+.clay-screen {
+  background: #ffffff;
+  border: 10px solid #5b7cfa;
+  border-radius: 32px;
+  box-shadow: 0 35px 70px -15px rgba(70, 90, 220, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+  position: relative;
+}
+
+.floating-tile {
+  animation: floatTile 6s ease-in-out infinite alternate;
+  box-shadow: 0 20px 35px -8px rgba(50, 50, 93, 0.15), 0 8px 16px -6px rgba(0, 0, 0, 0.08);
+}
+
+.floating-tile-alt {
+  animation: floatTileAlt 7s ease-in-out infinite alternate-reverse;
+  box-shadow: 0 20px 35px -8px rgba(50, 50, 93, 0.15), 0 8px 16px -6px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes floatTile {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+@keyframes floatTileAlt {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(10px) rotate(-1.5deg); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f0f7;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Dropzone */
+.pastel-dropzone {
+  border: 2px dashed rgba(255, 101, 54, 0.35);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  transition: all 0.25s ease;
+}
+
+.pastel-dropzone:hover, .pastel-dropzone.dragover {
+  border-color: var(--primary-coral);
+  background: rgba(255, 255, 255, 0.9);
+  transform: scale(1.01);
+}
+
+/* Toast */
+#toast-container {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  animation: toastPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes toastPop {
+  from { transform: scale(0.9) translateY(10px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  #toast-container {
+    bottom: 90px;
+    left: 16px;
+    right: 16px;
+  }
+}
+
+/* Status Pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.status-diagnostic { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+.status-waiting { background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+.status-in_progress { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+.status-completed { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+.status-issued { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+/* Modal transitions */
+.modal-overlay {
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+}
+
+.modal-content {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.96) translateY(12px);
+}
+
+.modal-active .modal-overlay {
+  opacity: 1;
+}
+
+.modal-active .modal-content {
+  transform: scale(1) translateY(0);
+}

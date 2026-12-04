@@ -1,0 +1,107 @@
+[
+  {
+    "id": "TCK-8350",
+    "clientName": "LEPAK YURII",
+    "clientPhone": "+487952029",
+    "clientEmail": "",
+    "deviceType": "Ноутбук",
+    "deviceModel": "Леново",
+    "problem": "123",
+    "status": "diagnostic",
+    "statusText": "Прийнято на діагностику",
+    "estimatedCost": "Розраховується після діагностики",
+    "createdAt": "24.11.2026 22:41",
+    "technicianNote": "Заявку зареєстровано в особистому кабінеті. Очікується пристрій у сервісному центрі (вул. Д. Галицького, 34).",
+    "clientPhotos": [],
+    "adminPhotos": []
+  },
+  {
+    "id": "TCK-5093",
+    "clientName": "Юрій",
+    "clientPhone": "+48795202929",
+    "clientEmail": "",
+    "deviceType": "Ноутбук",
+    "deviceModel": "Леново",
+    "problem": "не працює кулер  ноутбука",
+    "status": "diagnostic",
+    "statusText": "Прийнято на діагностику",
+    "estimatedCost": "Розраховується після діагностики",
+    "createdAt": "24.11.2026 22:28",
+    "phoneVerified": true,
+    "technicianNote": "Заявку підтверджено за номером телефону. Очікується пристрій у сервісному центрі (вул. Д. Галицького, 34).",
+    "clientPhotos": [],
+    "adminPhotos": []
+  },
+  {
+    "id": "TCK-1454",
+    "clientName": "Тестовий Замовник",
+    "clientPhone": "+380501234567",
+    "clientEmail": "",
+    "deviceType": "Ноутбук",
+    "deviceModel": "Lenovo ThinkPad X1",
+    "problem": "Тестова заявка для перевірки сервера",
+    "status": "diagnostic",
+    "statusText": "Прийнято на діагностику",
+    "estimatedCost": "Розраховується після діагностики",
+    "createdAt": "24.11.2026 21:29",
+    "technicianNote": "Заявку збережено на сервері. Очікується пристрій у сервісному центрі (вул. Д. Галицького, 34).",
+    "clientPhotos": [
+      "/uploads/client_1795552159642_9162.png"
+    ],
+    "adminPhotos": []
+  },
+  {
+    "id": "TCK-7102",
+    "clientName": "Олександр Михайлович",
+    "clientPhone": "+380503707095",
+    "clientEmail": "bodik.b@gmail.com",
+    "deviceType": "Ноутбук",
+    "deviceModel": "ASUS ROG Strix G15 (G513)",
+    "problem": "Перегрів під час навантаження (95°C), шум вентилятора, самовільне вимкнення.",
+    "status": "in_progress",
+    "statusText": "В процесі ремонту",
+    "estimatedCost": "1 200 ₴",
+    "createdAt": "2024-11-23 11:30",
+    "technicianNote": "Проведено розбирання, очищення радіаторів ультразвуком. Проводиться заміна рідкого металу та термопрокладок K5 Pro.",
+    "clientPhotos": [
+      "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&auto=format&fit=crop&q=80"
+    ],
+    "adminPhotos": [
+      "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=600&auto=format&fit=crop&q=80"
+    ]
+  },
+  {
+    "id": "TCK-5284",
+    "clientName": "ТОВ \"Галичина-Трейд\"",
+    "clientPhone": "+380671112233",
+    "clientEmail": "office@halychyna-trade.ua",
+    "deviceType": "Офісна техніка",
+    "deviceModel": "БФП Canon i-SENSYS MF3010",
+    "problem": "Заминає папір при захопленні, смуги по центру аркуша при друці.",
+    "status": "completed",
+    "statusText": "Готово до видачі",
+    "estimatedCost": "850 ₴",
+    "createdAt": "2024-11-22 09:15",
+    "technicianNote": "Замінено вузол термоплівки та ролик захоплення паперу. Проведено повну профілактику та заправку картриджа Canon 725.",
+    "clientPhotos": [
+      "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=600&auto=format&fit=crop&q=80"
+    ],
+    "adminPhotos": []
+  },
+  {
+    "id": "TCK-4190",
+    "clientName": "Юрій Ковальчук",
+    "clientPhone": "+380935554433",
+    "clientEmail": "yuriy.k@gmail.com",
+    "deviceType": "Сервер / ПЗ для бізнесу",
+    "deviceModel": "Сервер HP ProLiant ML350 + 1С:Підприємство",
+    "problem": "Розгортання автоматизованого резервного копіювання бази даних, захист від шифрувальників, налаштування віддаленого VPN доступу для 12 співробітників.",
+    "status": "completed",
+    "statusText": "Виконано / Акт підписано",
+    "estimatedCost": "5 400 ₴",
+    "createdAt": "2024-11-20 14:00",
+    "technicianNote": "Налаштовано WireGuard VPN на MikroTik. Створено автоматизований скрипт бекапів у зашифроване хмарне сховище щодня о 02:00.",
+    "clientPhotos": [],
+    "adminPhotos": []
+  }
+]

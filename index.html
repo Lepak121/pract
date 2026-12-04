@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>IT Сервіс Борислав | Ремонт техніки, ПЗ та рішення для бізнесу</title>
+  <meta name="description" content="Сучасний IT-сервіс у Бориславі: ремонт комп'ютерів та принтерів, продаж, гарантійний супровід, розробка ПЗ. вул. Д. Галицького, 34. Тел: +380503707095">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coral: {
+              400: '#ff8259',
+              500: '#ff6536',
+              600: '#e04d22',
+            },
+            pastel: {
+              pink: '#fbcfe8',
+              purple: '#e9d5ff',
+              blue: '#bae6fd',
+              cyan: '#a5f3fc',
+              amber: '#fde68a',
+              mint: '#bbf7d0'
+            },
+            charcoal: {
+              900: '#111520',
+              800: '#1e2433',
+              700: '#334155',
+              600: '#475569'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="relative min-h-screen text-slate-800 antialiased selection:bg-pink-300 selection:text-slate-900">
+
+  <!-- VIBRANT PASTEL MESH GRADIENT BACKGROUND -->
+  <div class="mesh-canvas">
+    <div class="mesh-blob blob-1"></div>
+    <div class="mesh-blob blob-2"></div>
+    <div class="mesh-blob blob-3"></div>
+    <div class="mesh-blob blob-4"></div>
+  </div>
+
+  <!-- MAIN WRAPPER WITH PADDING FOR FLOATING GLASS CANVAS -->
+  <div class="relative z-10 p-3 sm:p-6 lg:p-8 max-w-[1440px] mx-auto space-y-8">
+
+    <!-- TOP FROSTED HERO CONTAINER -->
+    <div class="glass-window p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+      
+      <!-- NAVIGATION BAR -->
+      <nav class="flex items-center justify-between pb-8 sm:pb-12 border-b border-white/60">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#ff6036] via-[#f472b6] to-[#60a5fa] p-0.5 shadow-md shadow-pink-500/20 group-hover:scale-105 transition">
+            <div class="w-full h-full bg-white/90 rounded-[14px] flex items-center justify-center">
+              <i data-lucide="cpu" class="w-6 h-6 text-[#ff6036]"></i>
+            </div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-black tracking-tight text-slate-900 brand-font flex items-center gap-1">
+              IT Сервіс<span class="text-[#ff6036]">!</span>
+            </div>
+            <div class="text-[10px] text-slate-500 font-semibold tracking-wider uppercase">
+              Борислав
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden md:flex items-center gap-8 text-xs sm:text-sm font-bold text-slate-700 tracking-wide uppercase">
+          <a href="#services" class="hover:text-[#ff6036] transition">Послуги</a>
+          <a href="#repair-request" class="hover:text-[#ff6036] transition">Заявка</a>
+          <a href="#location-map" class="hover:text-[#ff6036] transition flex items-center gap-1">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#ff6036]"></i>
+            Ми тут
+          </a>
+        </div>
+
+        <!-- Right Header Actions -->
+        <div class="flex items-center gap-3">
+          <a href="tel:+380503707095" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 bg-white/70 hover:bg-white px-3.5 py-2 rounded-full border border-white/80 shadow-sm transition">
+            <i data-lucide="phone-call" class="w-3.5 h-3.5 text-[#ff6036]"></i>
+            +380 50 370 70 95
+          </a>
+
+          <button id="auth-status-badge" class="open-portal-btn glass-pill px-4 py-2 text-xs font-bold text-slate-800 hover:text-[#ff6036] flex items-center gap-1.5 transition">
+            <i data-lucide="user" class="w-3.5 h-3.5 text-[#ff6036]"></i>
+            <span id="auth-status-text">Кабінет</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl bg-white/80 border border-white text-slate-700 shadow-sm" aria-label="Меню">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- HERO MAIN CONTENT: 2 COLUMNS -->
+      <div class="pt-10 sm:pt-16 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Column -->
+        <div class="lg:col-span-6 space-y-6">
+          
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-white text-xs font-bold text-slate-700 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-[#ff6036] animate-ping"></span>
+            м. Борислав, вул. Д. Галицького, 34
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-slate-900 brand-font">
+            Професійний IT-сервіс <br>
+            <span class="bg-gradient-to-r from-[#ff6036] via-[#ec4899] to-[#8b5cf6] bg-clip-text text-transparent">
+              для бізнесу та дому
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg font-medium">
+            Продаж, ремонт, гарантійне і післягарантійне обслуговування комп’ютерної та офісної техніки. Розробка та впровадження програмного забезпечення для автоматизації бізнесу.
+          </p>
+
+          <!-- Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#repair-request" class="coral-btn px-7 py-4 text-sm uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Подати заявку
+            </a>
+
+            <a href="#location-map" class="secondary-pill-btn px-6 py-4 text-xs uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#ff6036]"></i>
+              Ми тут
+            </a>
+          </div>
+
+          <!-- Quick Service Pills -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 text-xs font-semibold text-slate-700">
+            <span class="px-3 py-1 rounded-full bg-white/70 border border-white/80 shadow-sm">💻 Ноутбуки & ПК</span>
+            <span class="px-3 py-1 rounded-full bg-white/70 border border-white/80 shadow-sm">🖨️ Принтери & Картриджі</span>
+            <span class="px-3 py-1 rounded-full bg-white/70 border border-white/80 shadow-sm">⚙️ Програмне забезпечення</span>
+            <span class="px-3 py-1 rounded-full bg-white/70 border border-white/80 shadow-sm">🛡️ Гарантійний супровід</span>
+          </div>
+
+        </div>
+
+        <!-- Right Column: 3D Claymorphism Computer Scene -->
+        <div class="lg:col-span-6 relative flex justify-center items-center py-6">
+          <div class="relative w-full max-w-[500px]">
+            
+            <div class="absolute -left-6 top-1/4 z-30 floating-tile w-28 h-20 rounded-2xl bg-gradient-to-tr from-[#38bdf8] to-[#67e8f9] p-3 shadow-xl shadow-cyan-500/25 border-2 border-white/80 flex flex-col justify-between hidden sm:flex">
+              <div class="w-5 h-5 rounded-lg bg-white/40 flex items-center justify-center">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+              </div>
+              <div class="text-[11px] font-black text-white leading-tight">Ремонт ПК</div>
+            </div>
+
+            <div class="absolute -top-6 right-8 z-30 floating-tile-alt w-32 h-24 rounded-2xl bg-gradient-to-br from-[#f472b6] to-[#ec4899] p-3 shadow-xl shadow-pink-500/25 border-2 border-white/80 hidden sm:flex flex-col justify-between">
+              <div class="flex gap-1.5">
+                <div class="w-2.5 h-2.5 rounded-full bg-white/60"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-white/60"></div>
+              </div>
+              <div class="text-[11px] font-black text-white leading-tight">Розробка ПЗ & 1С</div>
+            </div>
+
+            <div class="absolute -right-4 bottom-1/4 z-30 floating-tile w-28 h-24 rounded-2xl bg-gradient-to-br from-[#a7f3d0] to-[#34d399] p-3 shadow-xl shadow-emerald-500/20 border-2 border-white/80 hidden sm:flex flex-col justify-between">
+              <div class="w-5 h-5 rounded-lg bg-white/50 flex items-center justify-center">
+                <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-800"></i>
+              </div>
+              <div class="text-[11px] font-black text-emerald-950 leading-tight">100% Гарантія</div>
+            </div>
+
+            <div class="clay-screen bg-gradient-to-b from-blue-500 to-[#3b82f6] p-4 sm:p-5 relative z-20 text-white">
+              
+              <div class="h-6 bg-white/20 rounded-full mb-4 flex items-center px-3 gap-1.5 backdrop-blur-md">
+                <div class="w-2 h-2 rounded-full bg-red-400"></div>
+                <div class="w-2 h-2 rounded-full bg-amber-400"></div>
+                <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+                <span class="text-[9px] font-bold text-white/80 ml-2">IT-Сервіс Борислав • Онлайн центр</span>
+              </div>
+
+              <div class="grid grid-cols-12 gap-3 bg-white/10 rounded-2xl p-4 backdrop-blur-sm border border-white/20">
+                <div class="col-span-6 bg-gradient-to-br from-[#f472b6] to-[#fb7185] rounded-xl p-3 text-white shadow-md flex flex-col justify-between h-32 sm:h-36">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-white/80">Статус сервісу</div>
+                  <div>
+                    <div class="text-sm sm:text-base font-black">вул. Галицького 34</div>
+                    <div class="text-[10px] text-white/90">Прийом техніки відкрито</div>
+                  </div>
+                </div>
+
+                <div class="col-span-6 space-y-2 flex flex-col justify-center">
+                  <div class="h-6 bg-[#67e8f9] rounded-lg shadow-sm flex items-center px-2 text-[10px] font-bold text-slate-800">Діагностика заліза</div>
+                  <div class="h-6 bg-[#fde047] rounded-lg shadow-sm flex items-center px-2 text-[10px] font-bold text-slate-800">Заправка картриджів</div>
+                  <div class="h-6 bg-[#fed7aa] rounded-lg shadow-sm flex items-center px-2 text-[10px] font-bold text-slate-800">Впровадження ПЗ</div>
+                  <div class="h-6 bg-[#e9d5ff] rounded-lg shadow-sm flex items-center px-2 text-[10px] font-bold text-slate-800">Мережі & Сервери</div>
+                </div>
+              </div>
+
+              <!-- Quick tracking input embedded in screen -->
+              <div class="mt-3 bg-white/90 rounded-xl p-2 flex items-center gap-2 shadow-lg text-slate-800">
+                <i data-lucide="search" class="w-4 h-4 text-[#ff6036] ml-1"></i>
+                <input 
+                  type="text" 
+                  id="tracker-query" 
+                  placeholder="Введіть TCK-7102 або телефон..." 
+                  class="flex-1 bg-transparent text-xs font-semibold focus:outline-none placeholder:text-slate-400"
+                >
+                <button 
+                  type="button" 
+                  onclick="const v = document.getElementById('tracker-query').value.trim(); if(v) techApp.trackTicket(v); else techApp.trackTicket('TCK-7102');" 
+                  class="px-3 py-1.5 rounded-lg bg-[#ff6036] hover:bg-[#ff7147] text-white text-[11px] font-bold uppercase tracking-wider shadow-sm transition"
+                >
+                  Статус
+                </button>
+              </div>
+
+            </div>
+
+            <div class="w-16 h-8 bg-white/90 mx-auto -mt-1 shadow-md"></div>
+            <div class="w-32 h-3.5 bg-white rounded-full mx-auto shadow-xl"></div>
+
+            <div class="flex items-center justify-center gap-4 mt-3">
+              <div class="w-44 h-7 bg-white/90 rounded-xl shadow-lg border border-white flex items-center justify-center px-2 gap-1">
+                <div class="w-3 h-2 bg-blue-100 rounded-sm"></div>
+                <div class="w-3 h-2 bg-pink-100 rounded-sm"></div>
+                <div class="w-3 h-2 bg-cyan-100 rounded-sm"></div>
+                <div class="w-14 h-2 bg-slate-200 rounded-sm"></div>
+                <div class="w-3 h-2 bg-purple-100 rounded-sm"></div>
+              </div>
+              <div class="w-6 h-8 bg-white/90 rounded-full shadow-lg border border-white flex items-center justify-center">
+                <div class="w-1 h-2 bg-slate-300 rounded-full"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TRUST ROW -->
+      <div class="pt-8 border-t border-white/60 text-center">
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">
+          Надійний сервіс та партнерство з провідними брендами
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-14 text-sm font-extrabold text-slate-700/80">
+          <span class="flex items-center gap-1.5 hover:text-slate-900 transition"><i data-lucide="laptop" class="w-4 h-4 text-[#ff6036]"></i> ASUS & Lenovo</span>
+          <span class="flex items-center gap-1.5 hover:text-slate-900 transition"><i data-lucide="printer" class="w-4 h-4 text-[#ec4899]"></i> Canon & HP</span>
+          <span class="flex items-center gap-1.5 hover:text-slate-900 transition"><i data-lucide="server" class="w-4 h-4 text-[#3b82f6]"></i> Dell & MikroTik</span>
+          <span class="flex items-center gap-1.5 hover:text-slate-900 transition"><i data-lucide="code" class="w-4 h-4 text-[#8b5cf6]"></i> 1С:Підприємство & BAS</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="space-y-6">
+      <div class="text-center max-w-xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#ff6036] bg-orange-100 px-3 py-1 rounded-full">
+          Що ми робимо
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 brand-font mt-2">
+          Повний комплекс IT-послуг
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <div class="clay-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#bae6fd] to-[#7dd3fc] flex items-center justify-center text-blue-800 shadow-md mb-4">
+              <i data-lucide="laptop" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 mb-1.5">Ремонт ПК та ноутбуків</h3>
+            <p class="text-xs text-slate-600 font-medium leading-relaxed">
+              BGA-пайка чіпів, заміна матриць, клавіатур, чистка системи охолодження, заміна термопасти.
+            </p>
+          </div>
+          <a href="#repair-request" class="mt-4 text-xs font-bold text-[#ff6036] hover:underline flex items-center gap-1">
+            Замовити ремонт →
+          </a>
+        </div>
+
+        <div class="clay-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#fbcfe8] to-[#f472b6] flex items-center justify-center text-pink-900 shadow-md mb-4">
+              <i data-lucide="printer" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 mb-1.5">Офісна техніка & Картриджі</h3>
+            <p class="text-xs text-slate-600 font-medium leading-relaxed">
+              Швидка заправка картриджів, заміна фотобарабанів, ремонт принтерів та сканерів усіх брендів.
+            </p>
+          </div>
+          <a href="#repair-request" class="mt-4 text-xs font-bold text-[#ff6036] hover:underline flex items-center gap-1">
+            Здати принтер / картридж →
+          </a>
+        </div>
+
+        <div class="clay-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#bbf7d0] to-[#4ade80] flex items-center justify-center text-emerald-900 shadow-md mb-4">
+              <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 mb-1.5">Продаж комп’ютерів & техніки</h3>
+            <p class="text-xs text-slate-600 font-medium leading-relaxed">
+              Підбір і продаж офісних ПК, ігрових комп’ютерів, ноутбуків та серверного обладнання з гарантією.
+            </p>
+          </div>
+          <a href="tel:+380503707095" class="mt-4 text-xs font-bold text-[#ff6036] hover:underline flex items-center gap-1">
+            Замовити підбір →
+          </a>
+        </div>
+
+        <div class="clay-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#e9d5ff] to-[#c084fc] flex items-center justify-center text-purple-900 shadow-md mb-4">
+              <i data-lucide="code-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 mb-1.5">Розробка та впровадження ПЗ</h3>
+            <p class="text-xs text-slate-600 font-medium leading-relaxed">
+              Створення індивідуального програмного забезпечення, інтеграція 1С/BAS, автоматизація торгівлі та складу.
+            </p>
+          </div>
+          <a href="mailto:bodik.b@gmail.com" class="mt-4 text-xs font-bold text-[#ff6036] hover:underline flex items-center gap-1">
+            Обговорити техзавдання →
+          </a>
+        </div>
+
+        <div class="clay-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#fed7aa] to-[#fb923c] flex items-center justify-center text-orange-900 shadow-md mb-4">
+              <i data-lucide="network" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 mb-1.5">Комплексні рішення для бізнесу</h3>
+            <p class="text-xs text-slate-600 font-medium leading-relaxed">
+              Корпоративні локальні мережі, безпечний Wi-Fi, надійні VPN-канали, відеоспостереження та контроль доступу.
+            </p>
+          </div>
+          <a href="tel:+380503707095" class="mt-4 text-xs font-bold text-[#ff6036] hover:underline flex items-center gap-1">
+            IT-аудит для компанії →
+          </a>
+        </div>
+
+        <div class="clay-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#fecdd3] to-[#f43f5e] flex items-center justify-center text-rose-900 shadow-md mb-4">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 mb-1.5">Гарантійне обслуговування</h3>
+            <p class="text-xs text-slate-600 font-medium leading-relaxed">
+              Офіційний сервісний договір для підприємств Борислава. Планове ТО, швидкий виїзд майстра, безготівковий розрахунок.
+            </p>
+          </div>
+          <a href="tel:+380503707095" class="mt-4 text-xs font-bold text-[#ff6036] hover:underline flex items-center gap-1">
+            Укласти договір →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PHOTO UPLOAD & ONLINE REQUEST SECTION -->
+    <section id="repair-request" class="glass-window p-6 sm:p-10 max-w-3xl mx-auto">
+      
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#ff6036] bg-orange-100 px-3 py-1 rounded-full">
+          Зв'язок з майстром
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 brand-font mt-2">
+          Подати заявку на ремонт
+        </h2>
+        <p class="text-xs text-slate-600 font-medium mt-1">
+          Заповніть коротку форму — код підтвердження надійде на вказаний телефон
+        </p>
+      </div>
+
+      <form id="repair-request-form" class="space-y-4">
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Ваше ім'я <span class="text-red-500">*</span></label>
+            <input type="text" name="client_name" required placeholder="Олександр" class="w-full px-4 py-2.5 rounded-xl bg-white/80 border border-slate-200 text-slate-900 text-xs font-medium focus:border-[#ff6036] focus:outline-none focus:bg-white shadow-sm transition">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Номер телефону для SMS <span class="text-red-500">*</span></label>
+            <input type="tel" name="client_phone" required placeholder="+380 50 123 45 67" class="w-full px-4 py-2.5 rounded-xl bg-white/80 border border-slate-200 text-slate-900 text-xs font-medium focus:border-[#ff6036] focus:outline-none focus:bg-white shadow-sm transition">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Категорія</label>
+            <select name="device_type" class="w-full px-4 py-2.5 rounded-xl bg-white/80 border border-slate-200 text-slate-900 text-xs font-medium focus:border-[#ff6036] focus:outline-none focus:bg-white shadow-sm transition">
+              <option value="Ноутбук">Ноутбук</option>
+              <option value="Комп'ютер (ПК)">Комп'ютер (ПК)</option>
+              <option value="Принтер / БФП">Принтер / БФП</option>
+              <option value="Програмне забезпечення">Програмне забезпечення</option>
+              <option value="Мережеве обладнання">Мережеве обладнання</option>
+              <option value="Інше">Інше</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Модель техніки <span class="text-red-500">*</span></label>
+            <input type="text" name="device_model" required placeholder="Наприклад: Lenovo Legion або Canon MF3010" class="w-full px-4 py-2.5 rounded-xl bg-white/80 border border-slate-200 text-slate-900 text-xs font-medium focus:border-[#ff6036] focus:outline-none focus:bg-white shadow-sm transition">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Короткий опис проблеми <span class="text-red-500">*</span></label>
+          <textarea name="device_problem" rows="2" required placeholder="Не вмикається, заминає папір, потрібен бекап..." class="w-full px-4 py-2 rounded-xl bg-white/80 border border-slate-200 text-slate-900 text-xs font-medium focus:border-[#ff6036] focus:outline-none focus:bg-white shadow-sm transition"></textarea>
+        </div>
+
+        <!-- Pastel Drag & Drop Photo Area -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1 flex items-center justify-between">
+            <span>Додати фотографії (опціонально)</span>
+            <span class="text-[10px] text-[#ff6036] font-semibold">з камери або файлу</span>
+          </label>
+          
+          <div id="client-dropzone" class="pastel-dropzone p-4 text-center cursor-pointer">
+            <i data-lucide="camera" class="w-5 h-5 text-[#ff6036] mx-auto mb-1"></i>
+            <div class="text-xs font-bold text-slate-800">
+              Натисніть або перетягніть сюди фото
+            </div>
+            <input type="file" id="client-file-input" accept="image/*" multiple class="hidden">
+          </div>
+
+          <div id="client-photo-previews" class="flex flex-wrap gap-2.5 mt-2.5"></div>
+        </div>
+
+        <button type="submit" class="coral-btn w-full py-4 text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          Відправити заявку на ремонт
+        </button>
+
+      </form>
+    </section>
+
+    <!-- DEDICATED GOOGLE MAPS SECTION -->
+    <section id="location-map" class="glass-window p-6 sm:p-10 relative">
+      
+      <div class="text-center max-w-xl mx-auto mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#ff6036] bg-orange-100 px-3 py-1 rounded-full">
+          Локація сервісу
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 brand-font mt-2">
+          Ми тут • Сервісний центр
+        </h2>
+        <p class="text-xs text-slate-600 font-medium mt-1">
+          м. Борислав, вул. Данила Галицького, 34 • Центральна частина міста, зручний доїзд
+        </p>
+      </div>
+
+      <div class="relative w-full h-[360px] sm:h-[450px] rounded-3xl overflow-hidden border-2 border-white shadow-xl">
+        
+        <iframe 
+          src="https://maps.google.com/maps?q=Борислав,+вул.+Данила+Галицького,+34&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+          class="w-full h-full border-0" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Google Maps: Борислав, вул. Д. Галицького, 34">
+        </iframe>
+
+        <!-- Floating Glass Card over Map -->
+        <div class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md p-4 rounded-2xl bg-white/95 backdrop-blur-xl border border-white shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-rose-500 to-orange-400 text-white flex items-center justify-center shrink-0 shadow-md">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-black text-slate-900">вул. Данила Галицького, 34</div>
+              <div class="text-[11px] text-slate-500 font-medium">м. Борислав • Пн-Сб 09:00 - 18:00</div>
+            </div>
+          </div>
+
+          <a 
+            href="https://www.google.com/maps/dir/?api=1&destination=Борислав,+вул.+Данила+Галицького,+34" 
+            target="_blank" 
+            class="coral-btn px-4 py-2 text-xs flex items-center justify-center gap-1.5 shrink-0"
+          >
+            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+            Маршрут
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Quick Action Contact Bars under Map -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+        
+        <a href="tel:+380503707095" class="glass-pill p-3 hover:bg-white transition flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-orange-100 text-[#ff6036] flex items-center justify-center shrink-0">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-500 font-bold uppercase">Гаряча лінія</div>
+            <div class="text-xs font-black text-slate-900">+380 50 370 70 95</div>
+          </div>
+        </a>
+
+        <a href="mailto:bodik.b@gmail.com" class="glass-pill p-3 hover:bg-white transition flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-pink-100 text-[#ec4899] flex items-center justify-center shrink-0">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-500 font-bold uppercase">Email для ПЗ</div>
+            <div class="text-xs font-black text-slate-900 font-mono">bodik.b@gmail.com</div>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <a href="https://t.me/+380503707095" target="_blank" class="flex-1 glass-pill py-3 text-center text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 transition flex items-center justify-center gap-1.5">
+            <i data-lucide="send" class="w-4 h-4 text-sky-500"></i> Telegram
+          </a>
+          <a href="viber://chat?number=%2B380503707095" class="flex-1 glass-pill py-3 text-center text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 transition flex items-center justify-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4 text-purple-500"></i> Viber
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-xs text-slate-500 font-medium py-4 pb-20 sm:pb-4 space-y-1">
+      <div>© 2024 IT Сервіс Борислав • м. Борислав, вул. Д. Галицького, 34</div>
+      <div>Тел: <a href="tel:+380503707095" class="text-[#ff6036] font-bold">+380 50 370 70 95</a> | Email: <a href="mailto:bodik.b@gmail.com" class="text-[#ff6036] font-bold">bodik.b@gmail.com</a></div>
+    </footer>
+
+  </div>
+
+  <!-- MOBILE STICKY BOTTOM BAR -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-xl border-t border-slate-200/80 px-4 py-2 sm:hidden flex items-center justify-around shadow-2xl">
+    <a href="tel:+380503707095" class="flex flex-col items-center gap-0.5 text-slate-700 hover:text-[#ff6036]">
+      <i data-lucide="phone" class="w-4 h-4 text-[#ff6036]"></i>
+      <span class="text-[10px] font-bold">Дзвінок</span>
+    </a>
+    <a href="#repair-request" class="flex flex-col items-center gap-0.5 text-slate-700 hover:text-[#ff6036]">
+      <i data-lucide="edit-3" class="w-4 h-4 text-[#ec4899]"></i>
+      <span class="text-[10px] font-bold">Заявка</span>
+    </a>
+    <a href="#location-map" class="flex flex-col items-center gap-0.5 text-slate-700 hover:text-[#ff6036]">
+      <i data-lucide="map-pin" class="w-4 h-4 text-[#ff6036]"></i>
+      <span class="text-[10px] font-bold">Ми тут</span>
+    </a>
+    <button class="open-portal-btn flex flex-col items-center gap-0.5 text-slate-700 hover:text-[#ff6036]">
+      <i data-lucide="user" class="w-4 h-4 text-blue-600"></i>
+      <span class="text-[10px] font-bold">Кабінет</span>
+    </button>
+  </div>
+
+  <!-- MOBILE DRAWER -->
+  <div id="drawer-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="mobile-drawer" class="fixed top-0 left-0 bottom-0 w-72 max-w-[80vw] bg-white/95 backdrop-blur-2xl z-50 p-6 border-r border-slate-200 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <div class="font-black text-lg text-slate-900 brand-font flex items-center gap-1.5">
+          IT Сервіс<span class="text-[#ff6036]">!</span>
+        </div>
+        <button id="close-drawer-btn" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="py-6 flex flex-col gap-4 text-sm font-bold text-slate-800">
+        <a href="#services" class="drawer-link flex items-center gap-3 hover:text-[#ff6036]">
+          <i data-lucide="wrench" class="w-4 h-4 text-[#ff6036]"></i>
+          Послуги
+        </a>
+        <a href="#repair-request" class="drawer-link flex items-center gap-3 text-[#ff6036]">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          Подати заявку
+        </a>
+        <a href="#location-map" class="drawer-link flex items-center gap-3 hover:text-[#ff6036]">
+          <i data-lucide="map-pin" class="w-4 h-4 text-[#ff6036]"></i>
+          Ми тут (вул. Галицького, 34)
+        </a>
+      </div>
+
+      <button class="open-portal-btn w-full py-3 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md">
+        <i data-lucide="log-in" class="w-4 h-4 text-[#ff6036]"></i>
+        Кабінет Клієнта / Admin
+      </button>
+    </div>
+
+    <div class="border-t border-slate-200 pt-4 text-xs text-slate-500 space-y-1">
+      <div class="font-bold text-slate-900">+380 50 370 70 95</div>
+      <div>м. Борислав, вул. Д. Галицького, 34</div>
+    </div>
+  </aside>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- 1. AUTH & REGISTRATION MODAL -->
+  <div id="auth-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="modal-overlay fixed inset-0 bg-slate-900/40 backdrop-blur-md opacity-0"></div>
+    <div class="modal-content relative w-full max-w-sm bg-white/95 backdrop-blur-2xl border border-white rounded-[32px] p-6 shadow-2xl z-10">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-base font-black text-slate-900 flex items-center gap-2 brand-font">
+          <i data-lucide="user-check" class="w-4 h-4 text-[#ff6036]"></i> Особистий кабінет
+        </h3>
+        <button id="close-auth-modal" class="text-slate-400 hover:text-slate-700 p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Auth Tabs: Login vs Register -->
+      <div class="flex gap-1.5 p-1 bg-slate-100 rounded-2xl mt-4 mb-2">
+        <button id="tab-login-btn" type="button" class="flex-1 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm transition">
+          Вхід
+        </button>
+        <button id="tab-register-btn" type="button" class="flex-1 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-900 transition">
+          Реєстрація
+        </button>
+      </div>
+
+      <!-- Admin Progressive Lockout Banner -->
+      <div id="admin-lockout-banner" class="hidden my-3 p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700 text-center font-bold animate-pulse">
+        ⏳ <span id="lockout-message">Доступ заблоковано через забагато спроб</span>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="space-y-3.5 my-3">
+        <div>
+          <label id="login-identifier-label" class="block text-xs font-bold text-slate-700 mb-1">Телефон або логін</label>
+          <input type="text" id="login-identifier" required placeholder="+380 50 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-xs font-medium focus:border-[#ff6036] focus:outline-none">
+        </div>
+
+        <div id="password-group">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Пароль</label>
+          <input type="password" id="login-password" required placeholder="••••••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-medium focus:border-[#ff6036] focus:outline-none">
+        </div>
+
+        <!-- "I'm not a robot" CAPTCHA Widget -->
+        <div id="captcha-widget" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 transition-all">
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" id="captcha-checkbox-btn" class="flex items-center gap-2.5 text-left group focus:outline-none">
+              <span id="captcha-box" class="w-6 h-6 rounded-lg bg-white border-2 border-slate-300 group-hover:border-[#ff6036] flex items-center justify-center transition-all shadow-sm shrink-0">
+                <span id="captcha-spinner" class="hidden w-3.5 h-3.5 border-2 border-[#ff6036] border-t-transparent rounded-full animate-spin"></span>
+                <svg id="captcha-check" class="hidden w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </span>
+              <span id="captcha-label" class="text-xs font-bold text-slate-700 select-none">Я не робот</span>
+            </button>
+            <div class="flex flex-col items-end shrink-0">
+              <div class="flex items-center gap-1 text-[10px] font-black text-slate-400">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#ff6036]"></i>
+                <span>Захист</span>
+              </div>
+              <span class="text-[9px] text-slate-400">IT-Сервіс</span>
+            </div>
+          </div>
+
+          <!-- Mini Challenge Area -->
+          <div id="captcha-challenge" class="hidden mt-2.5 pt-2.5 border-t border-slate-200/80">
+            <div class="flex items-center justify-between mb-2">
+              <span id="captcha-question" class="text-[11px] font-bold text-slate-700">Завантаження...</span>
+              <button type="button" id="captcha-refresh-btn" class="text-[10px] font-bold text-slate-400 hover:text-[#ff6036] flex items-center gap-1" title="Оновити завдання">
+                <i data-lucide="refresh-cw" class="w-3 h-3"></i> Інше
+              </button>
+            </div>
+            <div id="captcha-options" class="grid grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+
+        <button id="login-submit-btn" type="submit" class="coral-btn w-full py-3 text-xs uppercase tracking-wider transition shadow-md">
+          Увійти
+        </button>
+      </form>
+
+      <!-- REGISTRATION FORM (NEW CLIENT ACCOUNT) -->
+      <form id="register-form" class="space-y-3 my-3 hidden">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Ваше ім'я <span class="text-red-500">*</span></label>
+          <input type="text" id="reg-name" required placeholder="Олександр" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-medium focus:border-[#ff6036] focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Номер телефону <span class="text-red-500">*</span></label>
+          <input type="tel" id="reg-phone" required placeholder="+380 50 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-medium focus:border-[#ff6036] focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Придумайте пароль <span class="text-red-500">*</span></label>
+          <input type="password" id="reg-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-medium focus:border-[#ff6036] focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Email (опціонально)</label>
+          <input type="email" id="reg-email" placeholder="client@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-medium focus:border-[#ff6036] focus:outline-none">
+        </div>
+
+        <button type="submit" class="coral-btn w-full py-3 text-xs uppercase tracking-wider transition shadow-md">
+          Зареєструватися
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- 3. PORTAL MODAL -->
+  <div id="portal-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 hidden">
+    <div class="modal-overlay fixed inset-0 bg-slate-900/40 backdrop-blur-md opacity-0"></div>
+    <div class="modal-content relative w-full max-w-4xl bg-white/95 backdrop-blur-2xl border border-white rounded-[36px] p-6 shadow-2xl z-10 max-h-[90vh] flex flex-col">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-orange-100 text-[#ff6036] flex items-center justify-center">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="portal-user-title" class="text-base font-black text-slate-900 brand-font">Особистий кабінет</h3>
+            <span id="portal-role-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-[#ff6036]">Клієнт</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="logout-btn" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            Вийти
+          </button>
+          <button onclick="techApp.closeModal(document.getElementById('portal-modal'))" class="p-1 text-slate-400 hover:text-slate-700">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-y-auto py-4 flex-1">
+        <div id="portal-client-view" class="space-y-3 hidden">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Ваші зареєстровані заявки:</div>
+          <div id="client-orders-container" class="space-y-2.5"></div>
+        </div>
+
+        <div id="portal-admin-view" class="space-y-3 hidden">
+          <div class="flex items-center justify-between mb-2">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Журнал усіх квитанцій сервісу:</div>
+            <span class="text-xs text-slate-500">Зміна статусів та завантаження фото майстра</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse min-w-[620px]">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500 bg-slate-50">
+                  <th class="p-2.5">Квитанція</th>
+                  <th class="p-2.5">Клієнт</th>
+                  <th class="p-2.5">Пристрій</th>
+                  <th class="p-2.5">Статус</th>
+                  <th class="p-2.5">Вартість</th>
+                  <th class="p-2.5 text-right">Дія</th>
+                </tr>
+              </thead>
+              <tbody id="admin-tickets-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. TICKET TRACKER DETAILS MODAL -->
+  <div id="ticket-tracker-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 hidden">
+    <div class="modal-overlay fixed inset-0 bg-slate-900/40 backdrop-blur-md opacity-0"></div>
+    <div class="modal-content relative w-full max-w-2xl bg-white/95 backdrop-blur-2xl border border-white rounded-[36px] p-6 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#ff6036]">Електронна квитанція</span>
+          <div class="flex items-center gap-2">
+            <h3 id="track-device-title" class="text-base font-black text-slate-900 brand-font">Пристрій</h3>
+            <span id="track-id-badge" class="px-2.5 py-0.5 rounded-full font-bold text-xs bg-orange-100 text-[#ff6036]">#TCK</span>
+          </div>
+        </div>
+        <button onclick="techApp.closeModal(document.getElementById('ticket-tracker-modal'))" class="p-1 text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="py-4 space-y-4">
+        <div>
+          <div class="text-[11px] font-bold uppercase text-slate-500 mb-2">Етап виконання:</div>
+          <div id="track-timeline" class="flex items-center justify-between overflow-x-auto pb-1"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded-2xl border border-slate-100">
+          <div>
+            <span class="text-slate-500 text-[11px]">Замовник:</span>
+            <div id="track-client-name" class="font-bold text-slate-900 mt-0.5">-</div>
+          </div>
+          <div>
+            <span class="text-slate-500 text-[11px]">Орієнтовна вартість:</span>
+            <div id="track-price" class="font-black text-emerald-600 mt-0.5">-</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Опис проблеми:</label>
+          <p id="track-problem" class="text-xs text-slate-800 bg-slate-50 p-3 rounded-xl border border-slate-100 font-medium"></p>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-[#ff6036] mb-1">Коментар інженера:</label>
+          <p id="track-tech-note" class="text-xs text-slate-800 bg-orange-50/60 border border-orange-100 p-3 rounded-xl font-medium"></p>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1.5">Фотографії клієнта:</label>
+          <div id="track-client-photos" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-emerald-700 mb-1.5">Фотозвіт виконаного ремонту інженером:</label>
+          <div id="track-tech-photos" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5. ADMIN EDIT TICKET MODAL -->
+  <div id="admin-edit-ticket-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 hidden">
+    <div class="modal-overlay fixed inset-0 bg-slate-900/40 backdrop-blur-md opacity-0"></div>
+    <div class="modal-content relative w-full max-w-md bg-white/95 backdrop-blur-2xl border border-white rounded-[32px] p-6 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-sm font-black text-slate-900 brand-font">Редагування квитанції <span id="edit-ticket-id" class="text-[#ff6036]"></span></h3>
+        <button onclick="techApp.closeModal(document.getElementById('admin-edit-ticket-modal'))" class="p-1 text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="py-3 space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Вартість ремонту (₴)</label>
+          <input type="text" id="edit-cost-input" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-bold focus:border-[#ff6036] focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Висновок інженера</label>
+          <textarea id="edit-note-input" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-medium focus:border-[#ff6036] focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="font-bold text-slate-700">Додати фото виконаної роботи</span>
+            <button type="button" onclick="document.getElementById('admin-file-input').click()" class="text-[#ff6036] font-bold hover:underline text-[11px]">+ Фото</button>
+          </div>
+          <input type="file" id="admin-file-input" accept="image/*" multiple class="hidden">
+          <div id="admin-photo-previews" class="flex flex-wrap gap-2 mt-1"></div>
+        </div>
+
+        <button id="save-admin-edit-btn" class="coral-btn w-full py-2.5 text-xs uppercase tracking-wider">
+          Зберегти зміни на сервері
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 6. TICKET SUCCESS MODAL -->
+  <div id="ticket-success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="modal-overlay fixed inset-0 bg-slate-900/40 backdrop-blur-md opacity-0"></div>
+    <div class="modal-content relative w-full max-w-sm bg-white/95 backdrop-blur-2xl border border-white rounded-[32px] p-6 text-center shadow-2xl z-10">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 shadow-sm">
+        <i data-lucide="check" class="w-7 h-7"></i>
+      </div>
+      <h3 class="text-lg font-black text-slate-900 brand-font mb-1">Заявку зареєстровано!</h3>
+      <p class="text-xs text-slate-500 font-medium mb-3">Номер телефону успішно підтверджено.</p>
+      
+      <div class="p-3 rounded-2xl bg-orange-50 border border-orange-100 text-left text-xs space-y-1.5 my-3 font-semibold text-slate-800">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Номер:</span>
+          <span id="success-ticket-id" class="font-bold text-[#ff6036] text-sm">TCK-0000</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Пристрій:</span>
+          <span id="success-ticket-device" class="text-slate-900 truncate max-w-[170px]">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Локація:</span>
+          <span class="text-slate-900">вул. Д. Галицького, 34</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="techApp.closeModal(document.getElementById('ticket-success-modal'))" class="flex-1 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+          Закрити
+        </button>
+        <button onclick="techApp.closeModal(document.getElementById('ticket-success-modal')); techApp.trackTicket(document.getElementById('success-ticket-id').textContent);" class="coral-btn flex-1 py-2.5 text-xs font-bold">
+          Відстежити
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- App Script -->
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

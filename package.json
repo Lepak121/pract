@@ -1,0 +1,12 @@
+{
+  "name": "it-service-boryslav",
+  "version": "1.0.0",
+  "description": "IT Сервіс Борислав — сайт сервісного центру з кабінетом клієнта, адмін-панеллю та захистом від брутфорсу",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
